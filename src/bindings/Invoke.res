@@ -126,3 +126,5 @@ let appendTrackToPlaylist: fn<trackPlaylistArgs, int> = make("append_track_to_pl
 let removeTrackFromPlaylist: fn<trackPlaylistArgs, int> = make("remove_track_from_playlist")
 type getArtistIdsByNamesArgs = {names: array<string>}
 let getArtistIdsByNames: fn<getArtistIdsByNamesArgs, dict<float>> = make("get_artist_ids_by_names")
+type findAlbumIdByNameArgs = {name: string }
+let findAlbumIdByName: fn<findAlbumIdByNameArgs, Nullable.t<float>> = make("find_album_id_by_name")

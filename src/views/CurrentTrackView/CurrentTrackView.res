@@ -5,8 +5,28 @@ module Cover = {
       fn: () => Invoke.getAlbumCoverArt({album, size: Large}),
       onSuccess: Shape.Bytes.setCover(_, id),
     })
+    let albumId = Hook.useFetch({
+      fn: () => Invoke.findAlbumIdByName({name: album}),
+    })
 
-    <img alt="" id className="object-cover w-full z-10" />
+    let onClick = _ => {
+      switch albumId {
+      | Success(Value(id)) => RescriptReactRouter.push(Route.toPath(Album(id, album)))
+      | _ => ignore()
+      }
+    }
+    <div
+      onClick
+      role="button"
+      className="aspect-square bg-primary/40 rounded-box shrink-0 overflow-hidden nb-outline relative isolate nb-outline nb-active active:nb-plain hover:nb-active w-full max-w-[800px] flex cursor-pointer"
+    >
+      <img alt="" id className="object-cover w-full z-10" />
+      <div className="center size-full p-4 absolute inset-0 animate-fade size-full">
+        <p className="text-9xl scale-200 font-bold text-center text-80 font-serif">
+          {Constant.logo->React.string}
+        </p>
+      </div>
+    </div>
   }
 }
 
@@ -19,16 +39,7 @@ module Content = {
       className="size-full grid grid-cols-12 p-4 px-8 2xl:p-8 r-gap min-w-0 overflow-y-auto min-h-0"
     >
       <div className="col-span-12 xl:col-span-7 hidden xl:center">
-        <div
-          className="aspect-square bg-primary/40 rounded-box shrink-0 overflow-hidden nb-outline relative isolate nb-outline nb-shadow-hard w-full max-w-[800px] flex"
-        >
-          <Cover id album=track.album key=track.album />
-          <div className="center size-full p-4 absolute inset-0 animate-fade size-full">
-            <p className="text-9xl scale-200 font-bold text-center text-80 font-serif">
-              {Constant.logo->React.string}
-            </p>
-          </div>
-        </div>
+        <Cover id album=track.album key=track.album />
       </div>
       <div className="col-span-12 xl:col-span-5 flex flex-col r-gap">
         <CurrentTrackSidepanel track />

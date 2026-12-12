@@ -265,6 +265,16 @@ pub fn find_track_uri_by_id(id: i64) -> Option<String> {
     .ok()
 }
 
+pub fn find_album_id_by_name(name: &str) -> Option<i64> {
+    let conn = Connection::open(config::get_db_path()).expect("Failed to open db");
+    conn.query_row(
+        "SELECT id FROM albums WHERE name = ?1",
+        params![name],
+        |row| Ok(row.get(0)?),
+    )
+    .ok()
+}
+
 fn find_artist_id_by_name(name: &str, conn: &Connection) -> Option<i64> {
     conn.query_row(
         "SELECT id FROM artists WHERE name = ?1",

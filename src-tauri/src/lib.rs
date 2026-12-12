@@ -133,6 +133,11 @@ fn get_all_artists() -> Vec<Artist> {
 }
 
 #[tauri::command]
+fn find_album_id_by_name(name: String) -> Option<i64> {
+    database::find_album_id_by_name(&name)
+}
+
+#[tauri::command]
 fn find_album_by_id(id: i64) -> Option<BasicAlbum> {
     database::find_album_by_id(id)
 }
@@ -597,6 +602,7 @@ pub fn run() {
             get_loved_albums,
             get_recent_80_albums,
             get_all_albums,
+            find_album_id_by_name,
             find_album_by_id,
             get_tracks_by_albums,
             get_related_tracks,
