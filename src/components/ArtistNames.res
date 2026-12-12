@@ -19,7 +19,7 @@ let make = (~artists, ~onNavigate=ignore, ~className) => {
   <p className>
     {collected
     ->Array.mapWithIndex(((id, name), idx) => {
-      <React.Fragment>
+      <React.Fragment key=name>
         <Route.Link
           to=Artist(id, name) onClick={_ => onNavigate()} className="inline hover:underline"
         >
