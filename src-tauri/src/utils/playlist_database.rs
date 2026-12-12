@@ -254,8 +254,7 @@ pub fn get_other_tracks_in_playlist(track_uri: &str) -> Result<Vec<Track>> {
          JOIN tracks t2 ON t2.playlist_id = t1.playlist_id
          WHERE t1.uri = ?1
            AND t2.uri != ?1
-         ORDER BY t2.playlist_id ASC
-         LIMIT 10",
+         ORDER BY t2.playlist_id ASC",
     )?;
 
     let uris = stmt
