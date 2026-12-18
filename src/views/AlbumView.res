@@ -122,11 +122,15 @@ let make = (~id, ~searchParams) => {
 
   let onPlay = (id, ~index) => {
     let params = Domapi.URLSearchParams.make(searchParams)
-    let albumIds =
-      params
-      ->Domapi.URLSearchParams.get("ids")
-      ->Option.map(ids => ids->String.split(",")->Array.filterMap(Float.fromString))
-      ->Option.getOr([id])
+    let albumIds = {
+      let ids =
+        params
+        ->Domapi.URLSearchParams.get("ids")
+        ->Option.map(ids => ids->String.split(",")->Array.filterMap(Float.fromString))
+        ->Option.getOr([])
+
+      ids->Array.length > 0 ? ids : [id]
+    }
 
     Invoke.playTracksByAlbumsFromAlbumId({
       albumIds,
